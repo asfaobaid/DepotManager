@@ -44,24 +44,21 @@ public class Customer {
      * @return the customer's sequence number
      */
     public int getSequenceNumber() {
-        // TODO: implement this method as described in the Javadoc above.
-        return sequenceNumber; // placeholder so that the class compiles: replace it
+        return sequenceNumber;
     }
 
     /**
      * @return the customer's name
      */
     public String getName() {
-        // TODO: implement this method as described in the Javadoc above.
-        return name; // placeholder so that the class compiles: replace it
+        return name; 
     }
 
     /**
      * @return the ID of the parcel the customer wants to collect
      */
     public String getParcelId() {
-        // TODO: implement this method as described in the Javadoc above.
-        return parcelId; // placeholder so that the class compiles: replace it
+        return parcelId; 
     }
 
     /**
@@ -91,7 +88,6 @@ public class Customer {
      */
     @Override
     public int hashCode() {
-        // TODO: implement this method as described in the Javadoc above.
         return Objects.hash(sequenceNumber, name, parcelId); // placeholder so that the class compiles: replace it
     }
 
@@ -101,9 +97,8 @@ public class Customer {
      */
     @Override
     public String toString() {
-        // TODO: implement this method as described in the Javadoc above.
         return "Customer{sequenceNumber=" + sequenceNumber
                 + ", name=" + name
-                + ", parcelId=" + parcelId + "}"; // placeholder so that the class compiles: replace it
+                + ", parcelId=" + parcelId + "}";
     }
 }
