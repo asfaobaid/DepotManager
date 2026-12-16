@@ -46,8 +46,45 @@ public final class DataLoader {
      *                                    fields, or holds invalid parcel data
      */
     public static List<Parcel> loadParcels(String filePath) throws IOException, InvalidParcelDataException {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        List<Parcel> parcels = new ArrayList<Parcel>();
+
+            try (BufferedReader reader =
+                    new BufferedReader(new FileReader(filePath))) {
+
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+
+                    line = line.trim();
+                    if (line.isEmpty() || line.startsWith("#")) {
+                        continue;
+                    }
+
+                    String[] fields = line.split(",", -1);
+
+                    if (fields.length != 6) {
+                        throw new InvalidParcelDataException(
+                            "Parcel data must contain exactly six fields: " + line);
+                    }
+                    try {
+                        String id = fields[0].trim();
+                        double weight = Double.parseDouble(fields[1].trim());
+                        double length = Double.parseDouble(fields[2].trim());
+                        double width = Double.parseDouble(fields[3].trim());
+                        double height = Double.parseDouble(fields[4].trim());
+                        int daysInDepot = Integer.parseInt(fields[5].trim());
+
+                        Parcel parcel = new Parcel(
+                            id, weight, length, width, height, daysInDepot);
+                        parcels.add(parcel);
+
+                    } catch (NumberFormatException e) {
+                        throw new InvalidParcelDataException(
+                            "Invalid numeric value in parcel data: " + line);
+                    }
+                }
+            }
+        return parcels; 
     }
 
     /**
@@ -60,7 +97,46 @@ public final class DataLoader {
      *                     three fields
      */
     public static List<Customer> loadCustomers(String filePath) throws IOException {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        List<Customer> customers = new ArrayList<Customer>();
+
+            try (BufferedReader reader =
+                    new BufferedReader(new FileReader(filePath))) {
+
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+
+                    line = line.trim();
+                    
+                    if (line.isEmpty() || line.startsWith("#")) {
+                        continue;
+                    }
+
+                    String[] fields = line.split(",", -1);
+
+                    if (fields.length != 3) {
+                        throw new IOException(
+                            "Customer data must contain exactly three fields: " + line);
+                    }
+                    
+                    try {
+                        int sequenceNumber =
+                            Integer.parseInt(fields[0].trim());
+
+                        String name = fields[1].trim();
+                        String parcelId = fields[2].trim();
+
+                        Customer customer = new Customer(
+                            sequenceNumber, name, parcelId);
+
+                        customers.add(customer);
+                        
+                    } catch (IllegalArgumentException e) {
+                        throw new IOException(
+                            "Invalid customer data: " + line, e);
+                    }
+                }
+            }
+        return customers; 
     }
 }
